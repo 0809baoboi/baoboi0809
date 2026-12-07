@@ -136,7 +136,11 @@
       <button class="btn btn-primary" id="toggleUploadBtn">+ Đăng ảnh mới</button>
     </div>
   </header>
-
+<div class="filter-bar" id="filterBar" style="margin-bottom: 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+  <label for="filterDateInput">Lọc theo ngày:</label>
+  <input type="date" id="filterDateInput" />
+  <button type="button" id="resetDateFilterBtn">Xem tất cả</button>
+</div>
   <section class="upload-panel" id="uploadPanel">
     <form id="uploadForm">
       <div class="form-grid">
@@ -297,6 +301,37 @@
     });
 
     loadAlbum();
+    const filterDateInput = document.getElementById('filterDateInput');
+const resetDateFilterBtn = document.getElementById('resetDateFilterBtn');
+
+function applyDateFilter(selectedDate) {
+  const dateSections = document.querySelectorAll('[data-date], .day-group, .date-section, .album-day');
+  dateSections.forEach((el) => {
+    const itemDate =
+      el.dataset.date ||
+      el.getAttribute('data-day') ||
+      el.querySelector('[data-date]')?.dataset.date ||
+      '';
+    if (!selectedDate) {
+      el.style.display = '';
+    } else {
+      el.style.display = itemDate === selectedDate ? '' : 'none';
+    }
+  });
+}
+
+if (filterDateInput) {
+  filterDateInput.addEventListener('change', (e) => {
+    applyDateFilter(e.target.value);
+  });
+}
+
+if (resetDateFilterBtn && filterDateInput) {
+  resetDateFilterBtn.addEventListener('click', () => {
+    filterDateInput.value = '';
+    applyDateFilter('');
+  });
+}
   </script>
 </body>
 </html>
