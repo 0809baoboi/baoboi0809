@@ -165,4 +165,884 @@
       margin-top: 18px;
       background: rgba(255, 255, 255, 0.88);
       border: 1.5px solid var(--border-soft);
-      border-radius: var(--radius-md
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 6px 18px rgba(232, 83, 130, 0.05);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-tab {
+      border: 1.5px solid var(--border-soft);
+      background: #fff;
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-tab.active {
+      background: var(--pink-main);
+      border-color: var(--pink-main);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(255, 122, 162, 0.3);
+    }
+
+    .legend-box {
+      display: flex;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-has-photo {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ff4d84;
+      box-shadow: 0 0 0 3px #ffd6e4;
+    }
+
+    .dot-empty {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #e6d6de;
+    }
+
+    /* Form đăng ảnh */
+    .upload-panel {
+      display: none;
+      margin-top: 18px;
+      background: #fff;
+      border: 2px solid #ffc9dc;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-cute);
+    }
+
+    .upload-panel.open {
+      display: block;
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .upload-title {
+      margin: 0 0 14px;
+      font-size: 18px;
+      color: var(--pink-deep);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      font-family: inherit;
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #efd3de;
+      background: #fffafd;
+      color: var(--text-main);
+    }
+
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      outline: none;
+      border-color: var(--pink-main);
+      background: #fff;
+    }
+
+    .note-field {
+      margin-top: 14px;
+    }
+
+    .upload-footer {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-msg {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--pink-deep);
+    }
+
+    /* Khối lịch ngày tháng show hết ra */
+    .calendar-section {
+      margin-top: 22px;
+    }
+
+    .month-switcher {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .month-label {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--pink-deep);
+    }
+
+    .weekdays-grid,
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .weekday-cell {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 6px 0;
+    }
+
+    .empty-slot {
+      min-height: 64px;
+    }
+
+    .day-btn {
+      position: relative;
+      min-height: 68px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid #f5dce5;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text-main);
+      font-family: inherit;
+      cursor: pointer;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .day-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--pink-main);
+      background: #fff;
+    }
+
+    /* Ngày nào có hình đánh dấu riêng nổi bật */
+    .day-btn.has-photos {
+      background: linear-gradient(160deg, #fff0f6 0%, #fffaf0 100%);
+      border: 2px solid #ff7aa2;
+      box-shadow: 0 6px 16px rgba(255, 122, 162, 0.2);
+    }
+
+    .day-btn.has-photos::after {
+      content: "♥";
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      font-size: 12px;
+      color: #ff477e;
+    }
+
+    .day-btn.selected {
+      outline: 3px solid #ff477e;
+      background: #ffe3ee;
+      transform: translateY(-2px);
+    }
+
+    .day-num {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .day-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .has-photos .day-badge {
+      background: #ff5c8d;
+      color: #fff;
+    }
+
+    .day-btn:not(.has-photos) .day-badge {
+      background: #f6ecf1;
+      color: #a18896;
+    }
+
+    /* Khu vực hiện hình khi bấm vào ngày */
+    .selected-day-viewer {
+      margin-top: 24px;
+      background: #fff;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-cute);
+    }
+
+    .viewer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1.5px dashed #f5dce5;
+      margin-bottom: 16px;
+    }
+
+    .viewer-title {
+      margin: 0;
+      font-size: 20px;
+      color: var(--pink-deep);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      background: #fff9fb;
+      border-radius: var(--radius-md);
+      border: 1.5px dashed #f3d2df;
+    }
+
+    .photos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .photo-card {
+      background: #fffafd;
+      border: 1.5px solid #f7dce6;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(59, 38, 50, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      cursor: zoom-in;
+      display: block;
+      background: #fcebf2;
+    }
+
+    .photo-meta {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .photo-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .kid-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .tag-be1 { background: #ffe4ee; color: #d63c70; }
+    .tag-be2 { background: #fff0d6; color: #c47412; }
+    .tag-all { background: #e8f8f2; color: #157f60; }
+
+    .photo-note {
+      font-size: 13px;
+      color: var(--text-main);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .delete-btn {
+      align-self: flex-end;
+      background: transparent;
+      border: none;
+      color: #b58c9e;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .delete-btn:hover {
+      color: #d92b5c;
+    }
+
+    /* Lightbox xem ảnh phóng to */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 18, 27, 0.85);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 88vh;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: #fff;
+      color: #3b2632;
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      .weekdays-grid,
+      .days-grid {
+        gap: 5px;
+      }
+      .day-btn {
+        min-height: 58px;
+        padding: 6px 3px;
+        border-radius: 12px;
+      }
+      .day-num {
+        font-size: 14px;
+      }
+      .day-badge {
+        font-size: 10px;
+        padding: 1px 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Mở đầu: Hình của 2 bé Bảo và Bối -->
+    <header class="hero-header">
+      <h1 class="hero-title">Hình của 2 bé Bảo &amp; Bối</h1>
+      <p class="hero-subtitle">
+        Góc lưu giữ từng khoảnh khắc đáng yêu lớn lên mỗi ngày của hai anh em. Bấm vào từng ngày trên lịch bên dưới để mở xem ảnh nhé!
+      </p>
+      <div class="kid-badges">
+        <span class="kid-pill pill-bao">✨ Bé Bảo</span>
+        <span class="kid-pill pill-boi">🌼 Bé Bối</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn btn-primary" id="toggleUploadBtn">+ Đăng ảnh mới</button>
+        <button type="button" class="btn btn-soft" id="jumpLatestBtn">Tới ngày mới nhất có ảnh</button>
+      </div>
+    </header>
+
+    <!-- Bộ lọc theo bé & chú thích ngày có ảnh -->
+    <div class="filter-strip">
+      <div class="filter-tabs" id="kidFilterTabs">
+        <button type="button" class="filter-tab active" data-kid="all">Tất cả ảnh</button>
+        <button type="button" class="filter-tab" data-kid="be1">Bé Bảo</button>
+        <button type="button" class="filter-tab" data-kid="be2">Bé Bối</button>
+        <button type="button" class="filter-tab" data-kid="both">Cả 2 bé</button>
+      </div>
+      <div class="legend-box">
+        <span class="legend-item"><span class="dot-has-photo"></span> Ngày có hình</span>
+        <span class="legend-item"><span class="dot-empty"></span> Ngày chưa có hình</span>
+      </div>
+    </div>
+
+    <!-- Form tải ảnh lên -->
+    <section class="upload-panel" id="uploadPanel">
+      <h2 class="upload-title">📸 Thêm ảnh kỷ niệm cho Bảo &amp; Bối</h2>
+      <form id="uploadForm">
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="dateInput">Ngày chụp</label>
+            <input type="date" name="date" id="dateInput" required />
+          </div>
+
+          <div class="field-group">
+            <label for="kidSelect">Ai trong ảnh?</label>
+            <select name="kid" id="kidSelect">
+              <option value="all">Cả 2 bé</option>
+              <option value="be1">Bảo</option>
+              <option value="be2">Bối</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="photosInput">Chọn ảnh (tối đa 30 ảnh)</label>
+            <input type="file" name="photos" id="photosInput" accept="image/*" multiple required />
+          </div>
+
+          <div class="field-group">
+            <label for="passwordInput">Mật khẩu đăng ảnh</label>
+            <input type="password" name="password" id="passwordInput" placeholder="Nhập mật khẩu..." required />
+          </div>
+        </div>
+
+        <div class="field-group note-field">
+          <label for="noteInput">Ghi chú kỷ niệm trong ngày (không bắt buộc)</label>
+          <input type="text" name="note" id="noteInput" placeholder="Ví dụ: Bảo và Bối đi chơi công viên..." />
+        </div>
+
+        <div class="upload-footer">
+          <span class="status-msg" id="uploadStatus"></span>
+          <button type="submit" class="btn btn-primary" id="submitUploadBtn">Tải ảnh lên ngay</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Lịch ngày tháng show hết ra -->
+    <section class="calendar-section">
+      <div class="month-switcher">
+        <button type="button" class="btn btn-outline" id="prevMonthBtn">← Tháng trước</button>
+        <div class="month-label" id="monthLabel">Tháng</div>
+        <button type="button" class="btn btn-outline" id="nextMonthBtn">Tháng sau →</button>
+      </div>
+
+      <div class="weekdays-grid">
+        <div class="weekday-cell">T2</div>
+        <div class="weekday-cell">T3</div>
+        <div class="weekday-cell">T4</div>
+        <div class="weekday-cell">T5</div>
+        <div class="weekday-cell">T6</div>
+        <div class="weekday-cell">T7</div>
+        <div class="weekday-cell">CN</div>
+      </div>
+
+      <div class="days-grid" id="calendarGrid"></div>
+    </section>
+
+    <!-- Khu vực chỉ hiện hình khi bấm vào ngày -->
+    <section class="selected-day-viewer" id="dayViewer">
+      <div class="viewer-header">
+        <h2 class="viewer-title" id="viewerTitle">Chọn một ngày trên lịch để xem hình</h2>
+        <button type="button" class="btn btn-outline" id="closeViewerBtn" style="display: none;">Ẩn khung hình</button>
+      </div>
+      <div id="viewerContent">
+        <div class="empty-state">
+          🌸 Những ngày có dấu <strong>♥</strong> và viền hồng đậm là ngày đã có hình của Bảo &amp; Bối.<br />
+          Hãy bấm vào một ngày bất kỳ trên lịch để mở xem hình nhé!
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Phóng to ảnh -->
+  <div class="lightbox" id="lightbox">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Đóng">×</button>
+    <img id="lightboxImg" src="" alt="Ảnh phóng to" />
+  </div>
+
+  <script>
+    let allPhotosByDate = {}; // { "YYYY-MM-DD": [ { url, public_id, kid, note, date } ] }
+    let currentKidFilter = 'all';
+    let selectedDateKey = null;
+    let isViewerOpen = false;
+
+    const now = new Date();
+    let viewYear = now.getFullYear();
+    let viewMonth = now.getMonth(); // 0 - 11
+
+    const dateInput = document.getElementById('dateInput');
+    if (dateInput) {
+      dateInput.value = formatDateKey(now);
+    }
+
+    function formatDateKey(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatDisplayDate(dateStr) {
+      if (!dateStr) return '';
+      const [y, m, d] = dateStr.split('-');
+      return `Ngày ${d}/${m}/${y}`;
+    }
+
+    function getKidLabel(kid) {
+      if (kid === 'be1') return 'Bé Bảo';
+      if (kid === 'be2') return 'Bé Bối';
+      return 'Cả 2 bé';
+    }
+
+    function getKidClass(kid) {
+      if (kid === 'be1') return 'tag-be1';
+      if (kid === 'be2') return 'tag-be2';
+      return 'tag-all';
+    }
+
+    function getFilteredPhotosForDate(dateKey) {
+      const list = allPhotosByDate[dateKey] || [];
+      if (currentKidFilter === 'all') return list;
+      if (currentKidFilter === 'both') {
+        return list.filter((item) => !item.kid || item.kid === 'all' || item.kid === 'both');
+      }
+      return list.filter((item) => item.kid === currentKidFilter);
+    }
+
+    async function loadPhotos() {
+      try {
+        const res = await fetch('/api/photos');
+        if (!res.ok) throw new Error('Không tải được danh sách ảnh');
+        const data = await res.json();
+        allPhotosByDate = data && typeof data === 'object' ? data : {};
+        renderCalendar();
+        if (isViewerOpen && selectedDateKey) {
+          renderDayViewer(selectedDateKey);
+        }
+      } catch (err) {
+        console.error(err);
+        renderCalendar();
+      }
+    }
+
+    function renderCalendar() {
+      const monthLabel = document.getElementById('monthLabel');
+      const calendarGrid = document.getElementById('calendarGrid');
+
+      monthLabel.textContent = `Tháng ${viewMonth + 1} / ${viewYear}`;
+      calendarGrid.innerHTML = '';
+
+      const firstDay = new Date(viewYear, viewMonth, 1);
+      // Chuyển CN (0) -> 6, T2 (1) -> 0 ... T7 (6) -> 5
+      const startOffset = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+      for (let i = 0; i < startOffset; i++) {
+        const emptyDiv = document.createElement('div');
+        emptyDiv.className = 'empty-slot';
+        calendarGrid.appendChild(emptyDiv);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const mStr = String(viewMonth + 1).padStart(2, '0');
+        const dStr = String(day).padStart(2, '0');
+        const dateKey = `${viewYear}-${mStr}-${dStr}`;
+
+        const matchingPhotos = getFilteredPhotosForDate(dateKey);
+        const hasPhotos = matchingPhotos.length > 0;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'day-btn';
+        if (hasPhotos) btn.classList.add('has-photos');
+        if (isViewerOpen && selectedDateKey === dateKey) btn.classList.add('selected');
+
+        btn.innerHTML = `
+          <span class="day-num">${day}</span>
+          <span class="day-badge">${hasPhotos ? `${matchingPhotos.length} ảnh` : 'Trống'}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          selectedDateKey = dateKey;
+          isViewerOpen = true;
+          renderCalendar();
+          renderDayViewer(dateKey);
+          document.getElementById('dayViewer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        calendarGrid.appendChild(btn);
+      }
+    }
+
+    function renderDayViewer(dateKey) {
+      const viewerTitle = document.getElementById('viewerTitle');
+      const viewerContent = document.getElementById('viewerContent');
+      const closeViewerBtn = document.getElementById('closeViewerBtn');
+
+      closeViewerBtn.style.display = 'inline-flex';
+      const photos = getFilteredPhotosForDate(dateKey);
+      viewerTitle.textContent = `${formatDisplayDate(dateKey)} (${photos.length} ảnh)`;
+
+      if (!photos.length) {
+        viewerContent.innerHTML = `
+          <div class="empty-state">
+            Chưa có tấm ảnh nào vào <strong>${formatDisplayDate(dateKey)}</strong> với bộ lọc hiện tại.<br />
+            Bạn có thể bấm <strong>+ Đăng ảnh mới</strong> ở phía trên để thêm ảnh cho ngày này!
+          </div>
+        `;
+        return;
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'photos-grid';
+
+      photos.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'photo-card';
+
+        const img = document.createElement('img');
+        img.src = item.url;
+        img.alt = item.note || formatDisplayDate(dateKey);
+        img.loading = 'lazy';
+        img.addEventListener('click', () => openLightbox(item.url));
+
+        const meta = document.createElement('div');
+        meta.className = 'photo-meta';
+
+        const topRow = document.createElement('div');
+        topRow.className = 'photo-top-row';
+
+        const badge = document.createElement('span');
+        badge.className = `kid-tag ${getKidClass(item.kid)}`;
+        badge.textContent = getKidLabel(item.kid);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'delete-btn';
+        delBtn.textContent = 'Xóa';
+        delBtn.addEventListener('click', () => handleDeletePhoto(item));
+
+        topRow.appendChild(badge);
+        topRow.appendChild(delBtn);
+        meta.appendChild(topRow);
+
+        if (item.note) {
+          const noteP = document.createElement('p');
+          noteP.className = 'photo-note';
+          noteP.textContent = item.note;
+          meta.appendChild(noteP);
+        }
+
+        card.appendChild(img);
+        card.appendChild(meta);
+        grid.appendChild(card);
+      });
+
+      viewerContent.innerHTML = '';
+      viewerContent.appendChild(grid);
+    }
+
+    async function handleDeletePhoto(item) {
+      if (!item.public_id) return;
+      const pwd = prompt('Nhập mật khẩu để xóa ảnh này:');
+      if (!pwd) return;
+
+      try {
+        const res = await fetch('/api/photos', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ public_id: item.public_id, password: pwd })
+        });
+        const result = await res.json();
+        if (!res.ok) {
+          alert(result.error || 'Xóa ảnh không thành công');
+          return;
+        }
+        await loadPhotos();
+      } catch (err) {
+        alert('Có lỗi xảy ra khi xóa ảnh');
+      }
+    }
+
+    // Chuyển tháng
+    document.getElementById('prevMonthBtn').addEventListener('click', () => {
+      viewMonth--;
+      if (viewMonth < 0) {
+        viewMonth = 11;
+        viewYear--;
+      }
+      renderCalendar();
+    });
+
+    document.getElementById('nextMonthBtn').addEventListener('click', () => {
+      viewMonth++;
+      if (viewMonth > 11) {
+        viewMonth = 0;
+        viewYear++;
+      }
+      renderCalendar();
+    });
+
+    // Bộ lọc bé
+    document.querySelectorAll('.filter-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentKidFilter = tab.dataset.kid;
+        renderCalendar();
+        if (isViewerOpen && selectedDateKey) {
+          renderDayViewer(selectedDateKey);
+        }
+      });
+    });
+
+    // Tới ngày mới nhất có ảnh
+    document.getElementById('jumpLatestBtn').addEventListener('click', () => {
+      const datesWithPhotos = Object.keys(allPhotosByDate)
+        .filter((k) => getFilteredPhotosForDate(k).length > 0)
+        .sort();
+      if (!datesWithPhotos.length) {
+        alert('Chưa có ngày nào có ảnh để mở.');
+        return;
+      }
+      const latestKey = datesWithPhotos[datesWithPhotos.length - 1];
+      const [y, m] = latestKey.split('-').map(Number);
+      viewYear = y;
+      viewMonth = m - 1;
+      selectedDateKey = latestKey;
+      isViewerOpen = true;
+      renderCalendar();
+      renderDayViewer(latestKey);
+      document.getElementById('dayViewer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    // Ẩn khung hình
+    document.getElementById('closeViewerBtn').addEventListener('click', () => {
+      isViewerOpen = false;
+      document.getElementById('closeViewerBtn').style.display = 'none';
+      document.getElementById('viewerTitle').textContent = 'Chọn một ngày trên lịch để xem hình';
+      document.getElementById('viewerContent').innerHTML = `
+        <div class="empty-state">
+          🌸 Khung hình đã đóng. Bấm vào một ngày bất kỳ trên lịch để mở lại nhé!
+        </div>
+      `;
+      renderCalendar();
+    });
+
+    // Mở/đóng form đăng ảnh
+    const uploadPanel = document.getElementById('uploadPanel');
+    document.getElementById('toggleUploadBtn').addEventListener('click', () => {
+      uploadPanel.classList.toggle('open');
+    });
+
+    // Gửi form tải ảnh
+    document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById('uploadStatus');
+      const submitBtn = document.getElementById('submitUploadBtn');
+      const formData = new FormData(e.target);
+
+      statusEl.textContent = '⏳ Đang tải ảnh lên...';
+      submitBtn.disabled = true;
+
+      try {
+        const res = await fetch('/api/upload', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          statusEl.textContent = '❌ ' + (data.error || 'Tải ảnh thất bại');
+          return;
+        }
+
+        const uploadedDate = formData.get('date');
+        statusEl.textContent = '✅ Đã đăng ảnh thành công!';
+        document.getElementById('photosInput').value = '';
+        document.getElementById('noteInput').value = '';
+
+        await loadPhotos();
+
+        if (uploadedDate) {
+          const [y, m] = uploadedDate.split('-').map(Number);
+          viewYear = y;
+          viewMonth = m - 1;
+          selectedDateKey = uploadedDate;
+          isViewerOpen = true;
+          renderCalendar();
+          renderDayViewer(uploadedDate);
+        }
+      } catch (err) {
+        statusEl.textContent = '❌ Lỗi kết nối khi tải ảnh';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightbox.classList.add('open');
+    }
+    document.getElementById('lightboxClose').addEventListener('click', () => {
+      lightbox.classList.remove('open');
+    });
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.classList.remove('open');
+    });
+
+    loadPhotos();
+  </script>
+</body>
+</html>
