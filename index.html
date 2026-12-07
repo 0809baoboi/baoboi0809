@@ -1,337 +1,168 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nhật Ký Ảnh 2 Bé</title>
+  <title>Hình của 2 bé Bảo & Bối</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 20px 16px 48px;
-      background: #fff8fb;
-      color: #2b2b2b;
+    :root {
+      --bg-pink: #fff5f8;
+      --bg-cream: #fffaf2;
+      --card-bg: #ffffff;
+      --pink-main: #ff7aa2;
+      --pink-deep: #e85382;
+      --pink-soft: #ffe3ec;
+      --mint-soft: #e6fbf4;
+      --mint-text: #148564;
+      --text-main: #3b2632;
+      --text-muted: #856677;
+      --border-soft: #f7dbe5;
+      --shadow-cute: 0 10px 28px rgba(232, 83, 130, 0.09);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
     }
-    header {
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, #ffe6ef 0%, transparent 38%),
+        radial-gradient(circle at 88% 15%, #fff0d9 0%, transparent 40%),
+        linear-gradient(180deg, var(--bg-pink) 0%, var(--bg-cream) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* Header mở đầu */
+    .hero-header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-cute);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-header::before {
+      content: "🍓 🎀 🌸 🧸 🌼";
+      display: block;
+      font-size: 16px;
+      letter-spacing: 8px;
+      margin-bottom: 8px;
+      opacity: 0.85;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 700;
+      color: var(--pink-deep);
+      letter-spacing: -0.3px;
+    }
+
+    .hero-subtitle {
+      margin: 8px auto 18px;
+      max-width: 620px;
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .kid-badges {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
+      justify-content: center;
       gap: 12px;
+      flex-wrap: wrap;
       margin-bottom: 18px;
     }
-    h1 { margin: 0; color: #c2185b; font-size: 24px; }
-    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn {
-      border: 1px solid #f48fb1;
-      background: #fff;
-      color: #c2185b;
-      padding: 8px 14px;
-      border-radius: 20px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 14px;
-    }
-    .btn.active, .btn-primary {
-      background: #ec407a;
-      color: #fff;
-      border-color: #ec407a;
-    }
-    .btn-primary:hover { background: #d81b60; }
-    .upload-panel {
-      display: none;
-      background: #fff;
-      border: 1px solid #f8bbd0;
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 24px;
-      box-shadow: 0 4px 14px rgba(236, 64, 122, 0.08);
-    }
-    .upload-panel.open { display: block; }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-    }
-    label {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    input, select {
-      padding: 9px 10px;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      font-size: 14px;
-      width: 100%;
-    }
-    .note-field { grid-column: 1 / -1; }
-    #status { margin-top: 10px; font-size: 14px; font-weight: 500; }
-    .day-card {
-      background: #fff;
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 20px;
-      border: 1px solid #fce4ec;
-    }
-    .day-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-    .day-title { font-size: 18px; font-weight: 700; color: #ad1457; }
-    .day-count { font-size: 13px; color: #777; }
-    .day-note { font-size: 14px; color: #555; margin-bottom: 12px; font-style: italic; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
-      gap: 10px;
-    }
-    .photo-item { position: relative; border-radius: 10px; overflow: hidden; background: #f3f3f3; }
-    .photo-item img {
-      width: 100%;
-      height: 165px;
-      object-fit: cover;
-      display: block;
-      cursor: zoom-in;
-    }
-    .badge {
-      position: absolute;
-      bottom: 6px;
-      left: 6px;
-      background: rgba(0, 0, 0, 0.55);
-      color: #fff;
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 10px;
-    }
-    .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.88);
-      z-index: 999;
+
+    .kid-pill {
+      display: inline-flex;
       align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1.5px solid transparent;
+    }
+
+    .pill-bao {
+      background: #fff0f5;
+      color: #d63c70;
+      border-color: #ffc2d6;
+    }
+
+    .pill-boi {
+      background: #fff7e6;
+      color: #c77714;
+      border-color: #ffe0a3;
+    }
+
+    .top-actions {
+      display: flex;
       justify-content: center;
-      padding: 16px;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 95vw; max-height: 90vh; border-radius: 8px; }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>Nhật Ký Ảnh 2 Bé</h1>
-    <div class="toolbar">
-      <button class="btn active" data-filter="all">Tất cả</button>
-      <button class="btn" data-filter="be1">Bé Bảo</button>
-      <button class="btn" data-filter="be2">Bé Bối</button>
-      <button class="btn btn-primary" id="toggleUploadBtn">+ Đăng ảnh mới</button>
-    </div>
-  </header>
-<div class="filter-bar" id="filterBar" style="margin-bottom: 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-  <label for="filterDateInput">Lọc theo ngày:</label>
-  <input type="date" id="filterDateInput" />
-  <button type="button" id="resetDateFilterBtn">Xem tất cả</button>
-</div>
-  <section class="upload-panel" id="uploadPanel">
-    <form id="uploadForm">
-      <div class="form-grid">
-        <label>
-          Ngày chụp
-          <input type="date" name="date" id="dateInput" required />
-        </label>
-        <label>
-          Ai trong ảnh?
-          <select name="kid">
-            <option value="all">Cả 2 bé</option>
-            <option value="be1">Bé 1</option>
-            <option value="be2">Bé 2</option>
-          </select>
-        </label>
-        <label>
-          Chọn ảnh (tối đa 30 ảnh)
-          <input type="file" name="photos" accept="image/*" multiple required />
-        </label>
-        <label>
-          Mật khẩu đăng ảnh
-          <input type="password" name="password" id="passwordInput" placeholder="Nhập mật khẩu..." required />
-        </label>
-        <label class="note-field">
-          Ghi chú kỷ niệm trong ngày (không bắt buộc)
-          <input type="text" name="note" placeholder="Ví dụ: Hai anh em đi công viên cuối tuần..." />
-        </label>
-      </div>
-      <div style="margin-top: 12px;">
-        <button type="submit" class="btn btn-primary" id="submitBtn">Tải ảnh lên ngay</button>
-      </div>
-      <div id="status"></div>
-    </form>
-  </section>
-
-  <main id="album">Đang tải album...</main>
-
-  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
-    <img id="lightboxImg" src="" alt="Xem phóng to" />
-  </div>
-
-  <script>
-    const KID_LABELS = { all: 'Cả 2 bé', be1: 'Bé 1', be2: 'Bé 2' };
-    let allDays = [];
-    let currentFilter = 'all';
-
-    const dateInput = document.getElementById('dateInput');
-    const passwordInput = document.getElementById('passwordInput');
-    const uploadPanel = document.getElementById('uploadPanel');
-    const statusEl = document.getElementById('status');
-    const submitBtn = document.getElementById('submitBtn');
-
-    dateInput.value = new Date().toISOString().slice(0, 10);
-    passwordInput.value = sessionStorage.getItem('upload_pw') || '';
-
-    document.getElementById('toggleUploadBtn').addEventListener('click', () => {
-      uploadPanel.classList.toggle('open');
-    });
-
-    document.querySelectorAll('[data-filter]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-filter]').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentFilter = btn.dataset.filter;
-        renderAlbum();
-      });
-    });
-
-    function openLightbox(url) {
-      document.getElementById('lightboxImg').src = url;
-      document.getElementById('lightbox').classList.add('open');
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    function renderAlbum() {
-      const album = document.getElementById('album');
-      const filteredDays = allDays
-        .map((day) => ({
-          ...day,
-          photos: currentFilter === 'all'
-            ? day.photos
-            : day.photos.filter((p) => p.kid === currentFilter || p.kid === 'all'),
-        }))
-        .filter((day) => day.photos.length > 0);
-
-      if (!filteredDays.length) {
-        album.innerHTML = '<p>Chưa có ảnh nào trong mục này. Bấm "+ Đăng ảnh mới" để thêm nhé!</p>';
-        return;
-      }
-
-      album.innerHTML = filteredDays
-        .map(
-          (day) => `
-          <article class="day-card">
-            <div class="day-header">
-              <div class="day-title">Ngày ${day.date}</div>
-              <div class="day-count">${day.photos.length} ảnh</div>
-            </div>
-            ${day.note ? `<div class="day-note">"${day.note}"</div>` : ''}
-            <div class="grid">
-              ${day.photos
-                .map(
-                  (p) => `
-                  <div class="photo-item">
-                    <img src="${p.url}" loading="lazy" alt="Ảnh ${day.date}" onclick="openLightbox('${p.url}')" />
-                    <span class="badge">${KID_LABELS[p.kid] || 'Cả 2 bé'}</span>
-                  </div>`
-                )
-                .join('')}
-            </div>
-          </article>`
-        )
-        .join('');
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    async function loadAlbum() {
-      const album = document.getElementById('album');
-      try {
-        const res = await fetch('/api/photos');
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Lỗi tải dữ liệu');
-        allDays = data;
-        renderAlbum();
-      } catch (err) {
-        album.innerHTML = `<p style="color:#c62828">${err.message}</p>`;
-      }
+    .btn:hover {
+      transform: translateY(-1px);
     }
 
-    document.getElementById('uploadForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      submitBtn.disabled = true;
-      statusEl.style.color = '#555';
-      statusEl.textContent = 'Đang tải ảnh lên...';
-
-      const fd = new FormData(e.target);
-      try {
-        const res = await fetch('/api/upload', { method: 'POST', body: fd });
-        const data = await res.json();
-
-        if (!res.ok) {
-          statusEl.style.color = '#c62828';
-          statusEl.textContent = data.error || 'Tải ảnh thất bại.';
-          return;
-        }
-
-        sessionStorage.setItem('upload_pw', passwordInput.value);
-        statusEl.style.color = '#2e7d32';
-        statusEl.textContent = `Đã lưu thành công ${data.count} ảnh!`;
-        e.target.reset();
-        dateInput.value = new Date().toISOString().slice(0, 10);
-        passwordInput.value = sessionStorage.getItem('upload_pw') || '';
-        loadAlbum();
-      } catch (err) {
-        statusEl.style.color = '#c62828';
-        statusEl.textContent = 'Lỗi kết nối mạng.';
-      } finally {
-        submitBtn.disabled = false;
-      }
-    });
-
-    loadAlbum();
-    const filterDateInput = document.getElementById('filterDateInput');
-const resetDateFilterBtn = document.getElementById('resetDateFilterBtn');
-
-function applyDateFilter(selectedDate) {
-  const dateSections = document.querySelectorAll('[data-date], .day-group, .date-section, .album-day');
-  dateSections.forEach((el) => {
-    const itemDate =
-      el.dataset.date ||
-      el.getAttribute('data-day') ||
-      el.querySelector('[data-date]')?.dataset.date ||
-      '';
-    if (!selectedDate) {
-      el.style.display = '';
-    } else {
-      el.style.display = itemDate === selectedDate ? '' : 'none';
+    .btn-primary {
+      background: linear-gradient(135deg, #ff7aa2, #ff5789);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(255, 87, 137, 0.28);
     }
-  });
-}
 
-if (filterDateInput) {
-  filterDateInput.addEventListener('change', (e) => {
-    applyDateFilter(e.target.value);
-  });
-}
+    .btn-soft {
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+    }
 
-if (resetDateFilterBtn && filterDateInput) {
-  resetDateFilterBtn.addEventListener('click', () => {
-    filterDateInput.value = '';
-    applyDateFilter('');
-  });
-}
-  </script>
-</body>
-</html>
+    .btn-outline {
+      background: #fff;
+      color: var(--text-main);
+      border: 1.5px solid var(--border-soft);
+    }
+
+    /* Thanh lọc bé */
+    .filter-strip {
+      margin-top: 18px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md
