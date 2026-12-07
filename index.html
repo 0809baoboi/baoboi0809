@@ -709,8 +709,8 @@
     <img id="lightboxImg" src="" alt="Ảnh phóng to" />
   </div>
 
-  <script>
-    let allPhotosByDate = {}; // { "YYYY-MM-DD": [ { url, public_id, kid, note, date } ] }
+ <script>
+    let allPhotosByDate = {}; // { "YYYY-MM-DD": [ { id, url, kid, note, date } ] }
     let currentKidFilter = 'all';
     let selectedDateKey = null;
     let isViewerOpen = false;
@@ -758,12 +758,36 @@
       return list.filter((item) => item.kid === currentKidFilter);
     }
 
+    function normalizePhotosPayload(data) {
+      const grouped = {};
+      if (Array.isArray(data)) {
+        data.forEach((group) => {
+          if (!group || !group.date) return;
+          const dateKey = String(group.date).slice(0, 10);
+          const list = Array.isArray(group.photos) ? group.photos : [];
+          if (!grouped[dateKey]) grouped[dateKey] = [];
+          list.forEach((p) => {
+            grouped[dateKey].push({
+              ...p,
+              date: p.date || dateKey,
+              note: p.note || group.note || ''
+            });
+          });
+        });
+      } else if (data && typeof data === 'object') {
+        Object.keys(data).forEach((k) => {
+          grouped[k] = Array.isArray(data[k]) ? data[k] : [];
+        });
+      }
+      return grouped;
+    }
+
     async function loadPhotos() {
       try {
         const res = await fetch('/api/photos');
         if (!res.ok) throw new Error('Không tải được danh sách ảnh');
         const data = await res.json();
-        allPhotosByDate = data && typeof data === 'object' ? data : {};
+        allPhotosByDate = normalizePhotosPayload(data);
         renderCalendar();
         if (isViewerOpen && selectedDateKey) {
           renderDayViewer(selectedDateKey);
@@ -782,7 +806,6 @@
       calendarGrid.innerHTML = '';
 
       const firstDay = new Date(viewYear, viewMonth, 1);
-      // Chuyển CN (0) -> 6, T2 (1) -> 0 ... T7 (6) -> 5
       const startOffset = (firstDay.getDay() + 6) % 7;
       const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
 
@@ -892,7 +915,8 @@
     }
 
     async function handleDeletePhoto(item) {
-      if (!item.public_id) return;
+      const photoId = item.id || item.public_id;
+      if (!photoId) return;
       const pwd = prompt('Nhập mật khẩu để xóa ảnh này:');
       if (!pwd) return;
 
@@ -900,7 +924,7 @@
         const res = await fetch('/api/photos', {
           method: 'DELETE',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ public_id: item.public_id, password: pwd })
+          body: JSON.stringify({ id: item.id, public_id: item.public_id, date: item.date, password: pwd })
         });
         const result = await res.json();
         if (!res.ok) {
@@ -913,7 +937,6 @@
       }
     }
 
-    // Chuyển tháng
     document.getElementById('prevMonthBtn').addEventListener('click', () => {
       viewMonth--;
       if (viewMonth < 0) {
@@ -932,7 +955,6 @@
       renderCalendar();
     });
 
-    // Bộ lọc bé
     document.querySelectorAll('.filter-tab').forEach((tab) => {
       tab.addEventListener('click', () => {
         document.querySelectorAll('.filter-tab').forEach((t) => t.classList.remove('active'));
@@ -945,7 +967,6 @@
       });
     });
 
-    // Tới ngày mới nhất có ảnh
     document.getElementById('jumpLatestBtn').addEventListener('click', () => {
       const datesWithPhotos = Object.keys(allPhotosByDate)
         .filter((k) => getFilteredPhotosForDate(k).length > 0)
@@ -965,7 +986,6 @@
       document.getElementById('dayViewer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
 
-    // Ẩn khung hình
     document.getElementById('closeViewerBtn').addEventListener('click', () => {
       isViewerOpen = false;
       document.getElementById('closeViewerBtn').style.display = 'none';
@@ -978,13 +998,11 @@
       renderCalendar();
     });
 
-    // Mở/đóng form đăng ảnh
     const uploadPanel = document.getElementById('uploadPanel');
     document.getElementById('toggleUploadBtn').addEventListener('click', () => {
       uploadPanel.classList.toggle('open');
     });
 
-    // Gửi form tải ảnh
     document.getElementById('uploadForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const statusEl = document.getElementById('uploadStatus');
@@ -1028,7 +1046,6 @@
       }
     });
 
-    // Lightbox
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
     function openLightbox(src) {
