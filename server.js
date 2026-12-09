@@ -36,7 +36,8 @@ function uploadBufferToCloudinary(buffer, folder, contextStr) {
     const stream = cloudinary.uploader.upload_stream(
       {
         folder,
-        resource_type: 'image',
+        resource_type: 'auto',
+        format: 'jpg',
         context: contextStr
       },
       (error, result) => {
