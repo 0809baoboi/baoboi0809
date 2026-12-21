@@ -61,6 +61,23 @@ function parseContext(rawContext) {
   return result;
 }
 
+function belongsToAlbum(item) {
+  if (!BASE_FOLDER) return true;
+  const target = BASE_FOLDER.toLowerCase();
+  const pubId = String(item.public_id || '').toLowerCase();
+  const assetFolder = String(item.asset_folder || '').toLowerCase();
+  const folder = String(item.folder || '').toLowerCase();
+
+  return (
+    pubId.startsWith(`${target}/`) ||
+    pubId === target ||
+    assetFolder === target ||
+    assetFolder.startsWith(`${target}/`) ||
+    folder === target ||
+    folder.startsWith(`${target}/`)
+  );
+}
+
 function uploadBufferToCloudinary(buffer, folder, contextStr, isVideo = false, forceJpg = false) {
   return new Promise((resolve, reject) => {
     const options = {
@@ -119,6 +136,8 @@ app.get('/api/photos', async (req, res) => {
         });
 
         for (const item of resp.resources || []) {
+          if (!belongsToAlbum(item)) continue;
+
           const ctx = parseContext(item.context);
           const dateKey =
             (ctx.date && /^\d{4}-\d{2}-\d{2}$/.test(ctx.date) ? ctx.date : null) ||
