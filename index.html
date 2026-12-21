@@ -471,13 +471,23 @@
     const uploadStatus = document.getElementById('uploadStatus');
     const submitUploadBtn = document.getElementById('submitUploadBtn');
 
-    dateInput.value = new Date().toISOString().slice(0, 10);
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function getTodayKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+    }
+
+    dateInput.value = getTodayKey();
 
     function normalizeKid(rawKid) {
       const k = String(rawKid || '').trim().toLowerCase();
       if (k === 'bao' || k === 'bé bảo' || k === 'be bao' || k === 'bảo') return 'bao';
       if (k === 'boi' || k === 'bé bối' || k === 'be boi' || k === 'bối') return 'boi';
-      return 'both';
+      if (k === 'both' || k === 'cả 2 bé' || k === 'ca 2 be') return 'both';
+      return '';
     }
 
     function isVideoItem(item) {
@@ -486,15 +496,22 @@
       return /\/video\/upload\//i.test(String(item.url || '')) || /\.(mp4|mov|m4v|webm|3gp)(\?|$)/i.test(String(item.url || ''));
     }
 
-    function getFilteredItems(dateKey) {
-      const list = Array.isArray(state.days[dateKey]) ? state.days[dateKey] : [];
-      if (state.filter === 'all') return list;
-      if (state.filter === 'video') return list.filter(isVideoItem);
-      return list.filter((item) => normalizeKid(item.kid) === state.filter);
+    function matchesKidFilter(item, filter, dateKey) {
+      if (filter === 'all') return true;
+      if (filter === 'video') return isVideoItem(item);
+
+      const kid = normalizeKid(item?.kid);
+      if (filter === 'both') return kid === 'both';
+
+      const isUpToToday = !dateKey || dateKey <= getTodayKey();
+      if (kid === filter) return true;
+      if (isUpToToday && kid === '') return true;
+      return false;
     }
 
-    function pad2(n) {
-      return String(n).padStart(2, '0');
+    function getFilteredItems(dateKey) {
+      const list = Array.isArray(state.days[dateKey]) ? state.days[dateKey] : [];
+      return list.filter((item) => matchesKidFilter(item, state.filter, dateKey));
     }
 
     function renderCalendar() {
