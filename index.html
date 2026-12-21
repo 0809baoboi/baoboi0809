@@ -438,6 +438,7 @@
 
     <section class="card calendar-card">
       <div class="calendar-grid" id="calendarGrid"></div>
+      <div class="status-msg" id="loadErrorMsg" style="text-align:center;"></div>
     </section>
 
     <section class="card viewer-card" id="viewerCard">
@@ -469,6 +470,7 @@
     const videosInput = document.getElementById('videosInput');
     const dateInput = document.getElementById('dateInput');
     const uploadStatus = document.getElementById('uploadStatus');
+    const loadErrorMsg = document.getElementById('loadErrorMsg');
     const submitUploadBtn = document.getElementById('submitUploadBtn');
 
     dateInput.value = new Date().toISOString().slice(0, 10);
@@ -628,13 +630,21 @@
     }
 
     async function loadPhotos() {
+      loadErrorMsg.textContent = '';
       try {
-        const res = await fetch('/api/photos');
-        const data = await res.json();
+        const res = await fetch('/api/photos', { cache: 'no-store' });
+        const text = await res.text();
+        let data = {};
+        try { data = JSON.parse(text); } catch (_) {}
+
+        if (!res.ok) {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+
         state.days = data.days || {};
         renderCalendar();
       } catch (err) {
-        uploadStatus.textContent = 'Không tải được dữ liệu từ máy chủ.';
+        loadErrorMsg.textContent = `Không tải được dữ liệu từ máy chủ (${err.message}). Thử tải lại trang sau vài giây.`;
       }
     }
 
@@ -763,3 +773,10 @@
 
     document.getElementById('lightbox').addEventListener('click', () => {
       document.getElementById('lightbox').classList.remove('open');
+    });
+
+    renderCalendar();
+    loadPhotos();
+  </script>
+</body>
+</html>
