@@ -7,7 +7,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 const UPLOAD_PASSWORD = process.env.UPLOAD_PASSWORD || 'baoboi123';
-const BASE_FOLDER = process.env.CLOUDINARY_FOLDER || 'baoboi-album';
+const BASE_FOLDER = (process.env.CLOUDINARY_FOLDER || 'baoboi-album').trim();
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -113,15 +113,16 @@ app.get('/api/photos', async (req, res) => {
         const resp = await cloudinary.api.resources({
           type: 'upload',
           resource_type: resourceType,
-          prefix: BASE_FOLDER,
-          max_results: 100,
+          max_results: 200,
           context: true,
           next_cursor: nextCursor
         });
 
         for (const item of resp.resources || []) {
           const ctx = parseContext(item.context);
-          const dateKey = ctx.date || (item.created_at ? item.created_at.slice(0, 10) : null);
+          const dateKey =
+            (ctx.date && /^\d{4}-\d{2}-\d{2}$/.test(ctx.date) ? ctx.date : null) ||
+            (item.created_at ? item.created_at.slice(0, 10) : null);
           if (!dateKey) continue;
 
           if (!daysMap[dateKey]) {
@@ -192,7 +193,7 @@ app.post('/api/upload', (req, res) => {
 
       const safeNote = note.replace(/[|=]/g, ' ').slice(0, 200);
       const contextStr = `date=${date}|kid=${kid}|note=${safeNote}`;
-      const folderName = `${BASE_FOLDER}/${date.slice(0, 7)}`;
+      const folderName = BASE_FOLDER ? `${BASE_FOLDER}/${date.slice(0, 7)}` : date.slice(0, 7);
 
       const uploadedItems = [];
       for (const file of files) {
