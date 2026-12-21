@@ -582,14 +582,18 @@
     }
 
     async function handleDelete(item) {
-      const password = document.getElementById('passwordInput').value || prompt('Nhập mật khẩu để xóa:');
-      if (!password) return;
+      const password = prompt('Nhập mật khẩu để xóa ảnh/video này:');
+      if (password === null) return;
+      if (!password.trim()) {
+        alert('Vui lòng nhập mật khẩu xóa.');
+        return;
+      }
 
       const res = await fetch('/api/photos', {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          password,
+          password: password.trim(),
           public_id: item.public_id || item.id,
           url: item.url,
           type: isVideoItem(item) ? 'video' : 'image'
@@ -598,7 +602,7 @@
 
       const data = await res.json();
       if (!res.ok) {
-        alert(data.error || 'Xóa thất bại.');
+        alert(data.error || 'Mật khẩu không đúng hoặc xóa thất bại.');
         return;
       }
 
