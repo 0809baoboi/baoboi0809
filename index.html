@@ -109,6 +109,18 @@
     .lightbox.open { display: flex; }
     .lightbox img { max-width: 95vw; max-height: 90vh; border-radius: 12px; }
 
+    .err-banner {
+      display: none;
+      background: #fff0f3;
+      border: 1px solid #ff9ebb;
+      color: #9e0033;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      margin-top: 8px;
+      word-break: break-word;
+    }
+
     @media (min-width: 640px) {
       body { padding: 20px 14px 48px; }
       .card { border-radius: 24px; padding: 22px 20px; }
@@ -143,6 +155,8 @@
         <button type="button" class="btn btn-video" id="toggleVideoUploadBtn">🎬 Thêm video</button>
         <button type="button" class="btn btn-soft" id="jumpLatestBtn">Tới ngày mới nhất có ảnh</button>
       </div>
+
+      <div class="err-banner" id="errBanner"></div>
 
       <div class="upload-panel" id="uploadPanel">
         <form id="uploadForm">
@@ -226,6 +240,15 @@
   </div>
 
   <script>
+    const errBanner = document.getElementById('errBanner');
+    function showErr(msg) {
+      if (!errBanner) return;
+      errBanner.style.display = 'block';
+      errBanner.textContent = 'Lỗi JS: ' + msg;
+    }
+    window.addEventListener('error', (e) => showErr(e.message || 'Unknown error'));
+    window.addEventListener('unhandledrejection', (e) => showErr(e.reason?.message || String(e.reason)));
+
     const state = {
       days: {},
       filter: 'all',
@@ -243,19 +266,13 @@
     const uploadStatus = document.getElementById('uploadStatus');
     const submitUploadBtn = document.getElementById('submitUploadBtn');
 
-    if (dateInput) {
-      dateInput.value = new Date().toISOString().slice(0, 10);
-    }
+    if (dateInput) dateInput.value = new Date().toISOString().slice(0, 10);
 
     function normalizeKid(rawKid) {
-      const v = String(rawKid || '')
-        .trim()
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
-      if (v === 'bao' || v.includes('be bao') || v === 'boy') return 'bao';
-      if (v === 'boi' || v.includes('be boi') || v === 'girl') return 'boi';
-      if (v === 'both' || v.includes('ca 2') || v.includes('hai be')) return 'both';
+      const v = String(rawKid || '').trim().toLowerCase();
+      if (v === 'bao' || v === 'bé bảo' || v === 'be bao' || v === 'boy') return 'bao';
+      if (v === 'boi' || v === 'bé bối' || v === 'be boi' || v === 'girl') return 'boi';
+      if (v === 'both' || v === 'cả 2 bé' || v === 'ca 2 be') return 'both';
       return 'unknown';
     }
 
@@ -267,25 +284,23 @@
     }
 
     function getFilteredItems(dateKey) {
-      const list = Array.isArray(state.days?.[dateKey]) ? state.days[dateKey] : [];
+      const list = Array.isArray(state.days && state.days[dateKey]) ? state.days[dateKey] : [];
       if (state.filter === 'all') return list;
       if (state.filter === 'video') return list.filter(isVideoItem);
       return list.filter((item) => normalizeKid(item.kid) === state.filter);
     }
 
-    function pad2(n) {
-      return String(n).padStart(2, '0');
-    }
+    function pad2(n) { return String(n).padStart(2, '0'); }
 
     function renderCalendar() {
       const grid = document.getElementById('calendarGrid');
       const monthTitle = document.getElementById('monthTitle');
       if (!grid || !monthTitle) return;
 
-      monthTitle.textContent = `Tháng ${state.month + 1} / ${state.year}`;
+      monthTitle.textContent = 'Tháng ' + (state.month + 1) + ' / ' + state.year;
 
       const weekdays = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
-      grid.innerHTML = weekdays.map((d) => `<div class="weekday">${d}</div>`).join('');
+      grid.innerHTML = weekdays.map((d) => '<div class="weekday">' + d + '</div>').join('');
 
       const firstDay = new Date(state.year, state.month, 1);
       const startOffset = (firstDay.getDay() + 6) % 7;
@@ -298,213 +313,13 @@
       }
 
       for (let day = 1; day <= daysInMonth; day++) {
-        const dateKey = `${state.year}-${pad2(state.month + 1)}-${pad2(day)}`;
+        const dateKey = state.year + '-' + pad2(state.month + 1) + '-' + pad2(day);
         const items = getFilteredItems(dateKey);
 
         const cell = document.createElement('div');
-        cell.className = `day-cell ${items.length ? 'has-media' : ''}`;
-        cell.innerHTML = `
-          <div class="day-num">${day}</div>
-          ${items.length ? `<div class="day-badge" title="${items.length} mục">${items.length}</div>` : ''}
-        `;
+        cell.className = 'day-cell ' + (items.length ? 'has-media' : '');
+        cell.innerHTML =
+          '<div class="day-num">' + day + '</div>' +
+          (items.length ? '<div class="day-badge" title="' + items.length + ' mục">' + items.length + '</div>' : '');
         cell.addEventListener('click', () => openDayViewer(dateKey));
-        grid.appendChild(cell);
-      }
-    }
-
-    function openDayViewer(dateKey) {
-      state.selectedDate = dateKey;
-      const viewerCard = document.getElementById('viewerCard');
-      const viewerTitle = document.getElementById('viewerTitle');
-      const mediaGrid = document.getElementById('mediaGrid');
-      const items = getFilteredItems(dateKey);
-
-      viewerTitle.textContent = `Khoảnh khắc ngày ${dateKey} (${items.length})`;
-      mediaGrid.innerHTML = '';
-
-      if (!items.length) {
-        mediaGrid.innerHTML = '<p style="color:#866b7b;">Chưa có ảnh/video nào phù hợp bộ lọc cho ngày này.</p>';
-      } else {
-        items.forEach((item) => {
-          const card = document.createElement('div');
-          card.className = 'media-card';
-
-          if (isVideoItem(item)) {
-            const video = document.createElement('video');
-            video.src = item.url;
-            video.controls = true;
-            video.playsInline = true;
-            video.preload = 'metadata';
-            card.appendChild(video);
-          } else {
-            const img = document.createElement('img');
-            img.src = item.url;
-            img.alt = item.note || dateKey;
-            img.loading = 'lazy';
-            img.addEventListener('click', () => {
-              document.getElementById('lightboxImg').src = item.url;
-              document.getElementById('lightbox').classList.add('open');
-            });
-            card.appendChild(img);
-          }
-
-          const meta = document.createElement('div');
-          meta.className = 'media-meta';
-          const kidNorm = normalizeKid(item.kid);
-          const kidLabel =
-            kidNorm === 'bao' ? '👦 Bảo' :
-            kidNorm === 'boi' ? '👧 Bối' :
-            kidNorm === 'both' ? 'Cả 2' : 'Chưa gán';
-          const typeLabel = isVideoItem(item) ? '🎬 Video' : '🖼️ Ảnh';
-          meta.innerHTML = `<span>${typeLabel} · ${kidLabel}${item.note ? ` · ${item.note}` : ''}</span>`;
-
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'del-btn';
-          delBtn.textContent = 'Xóa';
-          delBtn.addEventListener('click', () => handleDelete(item));
-
-          meta.appendChild(delBtn);
-          card.appendChild(meta);
-          mediaGrid.appendChild(card);
-        });
-      }
-
-      viewerCard.classList.add('open');
-      viewerCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    async function handleDelete(item) {
-      const password = document.getElementById('passwordInput').value || prompt('Nhập mật khẩu để xóa:');
-      if (!password) return;
-
-      const res = await fetch('/api/photos', {
-        method: 'DELETE',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          password,
-          public_id: item.public_id || item.id,
-          url: item.url,
-          type: isVideoItem(item) ? 'video' : 'image'
-        })
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        alert(data.error || 'Xóa thất bại.');
-        return;
-      }
-
-      await loadPhotos();
-      if (state.selectedDate) openDayViewer(state.selectedDate);
-    }
-
-    async function loadPhotos() {
-      renderCalendar();
-      try {
-        const res = await fetch('/api/photos', { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        state.days = data && typeof data.days === 'object' ? data.days : {};
-        renderCalendar();
-      } catch (err) {
-        console.error('loadPhotos error:', err);
-        if (uploadStatus) {
-          uploadStatus.textContent = `Không tải được dữ liệu từ máy chủ (${err.message}).`;
-        }
-      }
-    }
-
-    document.getElementById('togglePhotoUploadBtn').addEventListener('click', () => {
-      uploadPanel.classList.add('open');
-      photoUploadBox.style.display = 'block';
-      videoUploadBox.style.display = 'none';
-      photosInput.click();
-    });
-
-    document.getElementById('toggleVideoUploadBtn').addEventListener('click', () => {
-      uploadPanel.classList.add('open');
-      videoUploadBox.style.display = 'block';
-      photoUploadBox.style.display = 'none';
-      videosInput.click();
-    });
-
-    document.getElementById('uploadForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const files = [...(photosInput.files || []), ...(videosInput.files || [])];
-      if (!files.length) {
-        uploadStatus.textContent = '⚠️ Vui lòng chọn ít nhất 1 ảnh hoặc video.';
-        return;
-      }
-
-      const date = dateInput.value;
-      const kid = document.getElementById('kidInput').value;
-      const note = document.getElementById('noteInput').value;
-      const password = document.getElementById('passwordInput').value;
-
-      submitUploadBtn.disabled = true;
-      let successCount = 0;
-
-      try {
-        for (let i = 0; i < files.length; i++) {
-          const file = files[i];
-          uploadStatus.textContent = `⏳ Đang tải (${i + 1}/${files.length}): ${file.name}...`;
-
-          const fd = new FormData();
-          fd.append('date', date);
-          fd.append('kid', kid);
-          fd.append('note', note);
-          fd.append('password', password);
-          fd.append('photos', file);
-
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 120000);
-          let res;
-          try {
-            res = await fetch('/api/upload', { method: 'POST', body: fd, signal: controller.signal });
-          } finally {
-            clearTimeout(timer);
-          }
-
-          const rawText = await res.text();
-          let data = {};
-          try { data = JSON.parse(rawText); } catch (_) {}
-          if (!res.ok) throw new Error(data.error || `Lỗi tải file ${file.name} (HTTP ${res.status})`);
-          successCount++;
-        }
-
-        uploadStatus.textContent = `✅ Đã tải lên thành công ${successCount} mục!`;
-        photosInput.value = '';
-        videosInput.value = '';
-        const [y, m] = date.split('-').map(Number);
-        state.year = y;
-        state.month = m - 1;
-        await loadPhotos();
-        openDayViewer(date);
-      } catch (err) {
-        const msg = err.name === 'AbortError' ? 'Hết thời gian chờ (file quá nặng hoặc mạng chậm).' : err.message;
-        uploadStatus.textContent = `❌ ${msg} (đã lên ${successCount}/${files.length})`;
-      } finally {
-        submitUploadBtn.disabled = false;
-      }
-    });
-
-    document.getElementById('filterTabs').addEventListener('click', (e) => {
-      const btn = e.target.closest('.tab-btn');
-      if (!btn) return;
-      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      state.filter = btn.dataset.filter;
-      renderCalendar();
-      if (state.selectedDate) openDayViewer(state.selectedDate);
-    });
-
-    document.getElementById('prevMonthBtn').addEventListener('click', () => {
-      state.month--;
-      if (state.month < 0) { state.month = 11; state.year--; }
-      renderCalendar();
-    });
-
-    document.getElementById('nextMonthBtn').addEventListener('click', () => {
-      state.month++;
-      if (state.month > 11) { state.month = 0; state.
+        grid.
