@@ -15,10 +15,18 @@
       --pink-soft: #ffe6f1;
       --cream-soft: #fff4dc;
       --border: #f4dce8;
-      --shadow: 0 12px 30px rgba(214, 126, 168, 0.14);
+      --shadow: 0 10px 26px rgba(214, 126, 168, 0.14);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
 
     body {
       margin: 0;
@@ -26,50 +34,53 @@
       color: var(--text);
       background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
       min-height: 100vh;
-      padding: 20px 14px 48px;
+      padding: 12px 10px 40px;
     }
 
     .container {
+      width: 100%;
       max-width: 980px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
     }
 
     .card {
+      width: 100%;
       background: var(--card);
-      border-radius: 24px;
-      padding: 24px 20px;
+      border-radius: 20px;
+      padding: 16px 14px;
       box-shadow: var(--shadow);
-      border: 1px solid rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.85);
     }
 
     .hero-header { text-align: center; }
-    .hero-icons { font-size: 20px; margin-bottom: 6px; }
-    .hero-title { margin: 0; font-size: clamp(24px, 4vw, 34px); color: #d81b60; }
+    .hero-icons { font-size: 18px; margin-bottom: 4px; }
+    .hero-title { margin: 0; font-size: clamp(22px, 6vw, 32px); color: #d81b60; }
     .hero-subtitle {
-      margin: 8px auto 16px;
+      margin: 6px auto 12px;
       max-width: 640px;
       color: var(--muted);
-      font-size: 14px;
-      line-height: 1.5;
+      font-size: 13px;
+      line-height: 1.45;
     }
 
     .kid-badges {
       display: flex;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .kid-pill {
-      padding: 8px 16px;
+      padding: 6px 14px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
       border: 1px solid #f2dbe6;
+      white-space: nowrap;
     }
     .pill-bao { background: var(--pink-soft); color: #e91e63; }
     .pill-boi { background: var(--cream-soft); color: #b7791f; }
@@ -77,29 +88,30 @@
     .top-actions {
       display: flex;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .btn {
       border: none;
       border-radius: 999px;
-      padding: 10px 18px;
-      font-size: 14px;
+      padding: 9px 14px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
     }
     .btn:active { transform: scale(0.97); }
     .btn-primary {
       background: linear-gradient(135deg, #ff5ca2, #ff2e82);
       color: #fff;
-      box-shadow: 0 6px 16px rgba(255, 46, 130, 0.25);
+      box-shadow: 0 5px 14px rgba(255, 46, 130, 0.24);
     }
     .btn-video {
       background: linear-gradient(135deg, #7c5cff, #5b3df5);
       color: #fff;
-      box-shadow: 0 6px 16px rgba(91, 61, 245, 0.22);
+      box-shadow: 0 5px 14px rgba(91, 61, 245, 0.22);
     }
     .btn-soft {
       background: var(--pink-soft);
@@ -108,26 +120,26 @@
 
     .upload-panel {
       display: none;
-      margin-top: 16px;
+      margin-top: 14px;
       text-align: left;
       background: #fff9fc;
       border: 1px dashed #f3b8d3;
-      border-radius: 18px;
-      padding: 16px;
+      border-radius: 16px;
+      padding: 14px;
     }
     .upload-panel.open { display: block; }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
-    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
     input, select {
       width: 100%;
-      padding: 9px 12px;
+      padding: 9px 11px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: #fff;
@@ -135,9 +147,9 @@
     }
 
     .upload-box {
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
       border: 1px solid var(--border);
       background: #fff;
     }
@@ -145,34 +157,48 @@
       border-color: #d7ceff;
       background: #f8f6ff;
     }
-    .hint { font-size: 12px; color: var(--muted); margin-top: 5px; }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
     .status-msg {
-      margin-top: 10px;
+      margin-top: 8px;
       font-size: 13px;
       font-weight: 600;
-      min-height: 20px;
+      min-height: 18px;
       white-space: pre-line;
+      word-break: break-word;
     }
 
     .filter-bar {
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
+      gap: 10px;
+      padding: 12px;
+    }
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .legend {
+      display: flex;
+      justify-content: center;
       gap: 12px;
       flex-wrap: wrap;
-      padding: 14px 18px;
+      font-size: 12px;
+      color: var(--muted);
     }
-    .filter-tabs, .legend { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .tab-btn {
       border: 1px solid var(--border);
       background: #fff;
       color: var(--muted);
       border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 13px;
+      padding: 6px 12px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
     .tab-btn.active { background: var(--pink); color: #fff; border-color: var(--pink); }
 
@@ -180,45 +206,69 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 18px;
+      gap: 6px;
+      padding: 10px 12px;
     }
-    .month-title { font-size: 18px; font-weight: 800; color: #d81b60; }
+    .month-nav .btn {
+      padding: 8px 11px;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .month-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #d81b60;
+      text-align: center;
+      white-space: nowrap;
+    }
 
+    .calendar-card {
+      padding: 10px 6px;
+      overflow: hidden;
+    }
     .calendar-grid {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 8px;
-      padding: 16px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      width: 100%;
     }
     .weekday {
       text-align: center;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--muted);
-      padding-bottom: 4px;
+      padding: 2px 0 6px;
     }
     .day-cell {
-      min-height: 78px;
-      border-radius: 16px;
+      min-height: 54px;
+      border-radius: 10px;
       border: 1px solid #f7e6ef;
       background: #fffdfd;
-      padding: 8px;
+      padding: 4px 3px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      align-items: center;
+      overflow: hidden;
     }
     .day-cell.empty { background: transparent; border: none; cursor: default; }
     .day-cell.has-media { background: #fff0f6; border-color: #ff9ec7; }
-    .day-num { font-size: 13px; font-weight: 800; }
+    .day-num {
+      font-size: 12px;
+      font-weight: 800;
+      align-self: flex-start;
+      padding-left: 2px;
+    }
     .day-badge {
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 10px;
+      line-height: 1.1;
+      font-weight: 800;
       color: #c2185b;
       background: #fff;
       border-radius: 999px;
-      padding: 2px 7px;
-      align-self: flex-start;
+      padding: 2px 6px;
+      white-space: nowrap;
     }
 
     .viewer-card { display: none; }
@@ -227,459 +277,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .media-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 14px;
-    }
-    .media-card {
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px;
-      background: #fff;
-    }
-    .media-card img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      border-radius: 12px;
-      cursor: pointer;
-    }
-    .media-card video {
-      width: 100%;
-      max-height: 260px;
-      border-radius: 12px;
-      background: #000;
-    }
-    .media-meta {
-      margin-top: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-    }
-    .del-btn {
-      border: none;
-      background: #ffe5ec;
-      color: #b0003a;
-      border-radius: 8px;
-      padding: 4px 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.85);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 999;
-      padding: 16px;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 95vw; max-height: 90vh; border-radius: 14px; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header class="card hero-header">
-      <div class="hero-icons">🍓 🎀 🌸 🧸 🌼</div>
-      <h1 class="hero-title">Hình của 2 bé Bảo &amp; Bối</h1>
-      <p class="hero-subtitle">
-        Góc lưu giữ từng khoảnh khắc đáng yêu lớn lên mỗi ngày của hai anh em. Bấm vào từng ngày trên lịch bên dưới để mở xem ảnh &amp; video nhé!
-      </p>
-
-      <div class="kid-badges">
-        <span class="kid-pill pill-bao">👦 Bé Bảo</span>
-        <span class="kid-pill pill-boi">👧 Bé Bối</span>
-      </div>
-
-      <div class="top-actions">
-        <button type="button" class="btn btn-primary" id="togglePhotoUploadBtn">+ Đăng ảnh mới</button>
-        <button type="button" class="btn btn-video" id="toggleVideoUploadBtn">🎬 Thêm video</button>
-        <button type="button" class="btn btn-soft" id="jumpLatestBtn">Tới ngày mới nhất có ảnh</button>
-      </div>
-
-      <div class="upload-panel" id="uploadPanel">
-        <form id="uploadForm">
-          <div class="form-grid">
-            <div>
-              <label for="dateInput">Ngày</label>
-              <input type="date" id="dateInput" name="date" required />
-            </div>
-            <div>
-              <label for="kidInput">Bé</label>
-              <select id="kidInput" name="kid">
-                <option value="both">Cả 2 bé</option>
-                <option value="bao">Bé Bảo</option>
-                <option value="boi">Bé Bối</option>
-              </select>
-            </div>
-            <div>
-              <label for="passwordInput">Mật khẩu đăng</label>
-              <input type="password" id="passwordInput" name="password" required placeholder="Nhập mật khẩu" />
-            </div>
-          </div>
-
-          <div style="margin-bottom: 12px;">
-            <label for="noteInput">Ghi chú</label>
-            <input type="text" id="noteInput" name="note" placeholder="Ví dụ: Đi chơi công viên..." />
-          </div>
-
-          <div class="upload-box" id="photoUploadBox">
-            <label for="photosInput">Chọn ảnh (hỗ trợ .JPG, .PNG, .HEIC từ iPhone)</label>
-            <input type="file" id="photosInput" accept="image/*,.heic,.heif" multiple />
-            <div class="hint">Mẹo iPhone: nếu ảnh Live Photo bị đứng, thử chọn ảnh tĩnh hoặc 1–2 file mỗi lần.</div>
-          </div>
-
-          <div class="upload-box video-box" id="videoUploadBox">
-            <label for="videosInput">🎬 Thêm video (MP4, MOV - tối đa 50MB/video)</label>
-            <input type="file" id="videosInput" accept="video/*,.mov,.mp4,.m4v" multiple />
-            <div class="hint">Nên chọn video ngắn để tải lên mượt và tiết kiệm dung lượng Cloudinary.</div>
-          </div>
-
-          <button type="submit" class="btn btn-primary" id="submitUploadBtn">Tải lên ngay</button>
-          <div class="status-msg" id="uploadStatus"></div>
-        </form>
-      </div>
-    </header>
-
-    <section class="card filter-bar">
-      <div class="filter-tabs" id="filterTabs">
-        <button type="button" class="tab-btn active" data-filter="all">Tất cả</button>
-        <button type="button" class="tab-btn" data-filter="bao">👦 Bé Bảo</button>
-        <button type="button" class="tab-btn" data-filter="boi">👧 Bé Bối</button>
-        <button type="button" class="tab-btn" data-filter="both">Cả 2 bé</button>
-        <button type="button" class="tab-btn" data-filter="video">🎬 Video</button>
-      </div>
-      <div class="legend">
-        <span><strong style="color:#ff2e82;">●</strong> Ngày có ảnh/video</span>
-        <span><strong style="color:#e7c6d6;">●</strong> Ngày chưa có</span>
-      </div>
-    </section>
-
-    <section class="card month-nav">
-      <button type="button" class="btn btn-soft" id="prevMonthBtn">← Tháng trước</button>
-      <div class="month-title" id="monthTitle"></div>
-      <button type="button" class="btn btn-soft" id="nextMonthBtn">Tháng sau →</button>
-    </section>
-
-    <section class="card">
-      <div class="calendar-grid" id="calendarGrid"></div>
-    </section>
-
-    <section class="card viewer-card" id="viewerCard">
-      <div class="viewer-head">
-        <h3 id="viewerTitle" style="margin:0;"></h3>
-        <button type="button" class="btn btn-soft" id="closeViewerBtn">Đóng</button>
-      </div>
-      <div class="media-grid" id="mediaGrid"></div>
-    </section>
-  </div>
-
-  <div class="lightbox" id="lightbox">
-    <img id="lightboxImg" alt="Xem phóng to" />
-  </div>
-
-  <script>
-    const state = {
-      days: {},
-      filter: 'all',
-      year: new Date().getFullYear(),
-      month: new Date().getMonth(),
-      selectedDate: null
-    };
-
-    const uploadPanel = document.getElementById('uploadPanel');
-    const photoUploadBox = document.getElementById('photoUploadBox');
-    const videoUploadBox = document.getElementById('videoUploadBox');
-    const photosInput = document.getElementById('photosInput');
-    const videosInput = document.getElementById('videosInput');
-    const dateInput = document.getElementById('dateInput');
-    const uploadStatus = document.getElementById('uploadStatus');
-    const submitUploadBtn = document.getElementById('submitUploadBtn');
-
-    dateInput.value = new Date().toISOString().slice(0, 10);
-
-    function isVideoItem(item) {
-      if (!item) return false;
-      if (item.type === 'video' || item.resource_type === 'video') return true;
-      return /\/video\/upload\//i.test(String(item.url || '')) || /\.(mp4|mov|m4v|webm|3gp)(\?|$)/i.test(String(item.url || ''));
-    }
-
-    function getFilteredItems(dateKey) {
-      const list = state.days[dateKey] || [];
-      if (state.filter === 'all') return list;
-      if (state.filter === 'video') return list.filter(isVideoItem);
-      return list.filter((item) => item.kid === state.filter);
-    }
-
-    function pad2(n) {
-      return String(n).padStart(2, '0');
-    }
-
-    function renderCalendar() {
-      const grid = document.getElementById('calendarGrid');
-      const monthTitle = document.getElementById('monthTitle');
-      monthTitle.textContent = `Tháng ${state.month + 1} / ${state.year}`;
-
-      const weekdays = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
-      grid.innerHTML = weekdays.map((d) => `<div class="weekday">${d}</div>`).join('');
-
-      const firstDay = new Date(state.year, state.month, 1);
-      const startOffset = (firstDay.getDay() + 6) % 7;
-      const daysInMonth = new Date(state.year, state.month + 1, 0).getDate();
-
-      for (let i = 0; i < startOffset; i++) {
-        const empty = document.createElement('div');
-        empty.className = 'day-cell empty';
-        grid.appendChild(empty);
-      }
-
-      for (let day = 1; day <= daysInMonth; day++) {
-        const dateKey = `${state.year}-${pad2(state.month + 1)}-${pad2(day)}`;
-        const items = getFilteredItems(dateKey);
-
-        const cell = document.createElement('div');
-        cell.className = `day-cell ${items.length ? 'has-media' : ''}`;
-        cell.innerHTML = `
-          <div class="day-num">${day}</div>
-          ${items.length ? `<div class="day-badge">${items.length} mục</div>` : ''}
-        `;
-        cell.addEventListener('click', () => openDayViewer(dateKey));
-        grid.appendChild(cell);
-      }
-    }
-
-    function openDayViewer(dateKey) {
-      state.selectedDate = dateKey;
-      const viewerCard = document.getElementById('viewerCard');
-      const viewerTitle = document.getElementById('viewerTitle');
-      const mediaGrid = document.getElementById('mediaGrid');
-      const items = getFilteredItems(dateKey);
-
-      viewerTitle.textContent = `Khoảnh khắc ngày ${dateKey} (${items.length})`;
-      mediaGrid.innerHTML = '';
-
-      if (!items.length) {
-        mediaGrid.innerHTML = '<p style="color:#866b7b;">Chưa có ảnh/video nào phù hợp bộ lọc cho ngày này.</p>';
-      } else {
-        items.forEach((item) => {
-          const card = document.createElement('div');
-          card.className = 'media-card';
-
-          if (isVideoItem(item)) {
-            const video = document.createElement('video');
-            video.src = item.url;
-            video.controls = true;
-            video.playsInline = true;
-            video.preload = 'metadata';
-            card.appendChild(video);
-          } else {
-            const img = document.createElement('img');
-            img.src = item.url;
-            img.alt = item.note || dateKey;
-            img.loading = 'lazy';
-            img.addEventListener('click', () => {
-              document.getElementById('lightboxImg').src = item.url;
-              document.getElementById('lightbox').classList.add('open');
-            });
-            card.appendChild(img);
-          }
-
-          const meta = document.createElement('div');
-          meta.className = 'media-meta';
-          const kidLabel = item.kid === 'bao' ? '👦 Bảo' : item.kid === 'boi' ? '👧 Bối' : 'Cả 2';
-          const typeLabel = isVideoItem(item) ? '🎬 Video' : '🖼️ Ảnh';
-          meta.innerHTML = `<span>${typeLabel} · ${kidLabel}${item.note ? ` · ${item.note}` : ''}</span>`;
-
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'del-btn';
-          delBtn.textContent = 'Xóa';
-          delBtn.addEventListener('click', () => handleDelete(item));
-
-          meta.appendChild(delBtn);
-          card.appendChild(meta);
-          mediaGrid.appendChild(card);
-        });
-      }
-
-      viewerCard.classList.add('open');
-      viewerCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    async function handleDelete(item) {
-      const password = document.getElementById('passwordInput').value || prompt('Nhập mật khẩu để xóa:');
-      if (!password) return;
-
-      const res = await fetch('/api/photos', {
-        method: 'DELETE',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          password,
-          public_id: item.public_id || item.id,
-          url: item.url,
-          type: isVideoItem(item) ? 'video' : 'image'
-        })
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        alert(data.error || 'Xóa thất bại.');
-        return;
-      }
-
-      await loadPhotos();
-      if (state.selectedDate) openDayViewer(state.selectedDate);
-    }
-
-    async function loadPhotos() {
-      try {
-        const res = await fetch('/api/photos');
-        const data = await res.json();
-        state.days = data.days || {};
-        renderCalendar();
-      } catch (err) {
-        uploadStatus.textContent = 'Không tải được dữ liệu từ máy chủ.';
-      }
-    }
-
-    document.getElementById('togglePhotoUploadBtn').addEventListener('click', () => {
-      uploadPanel.classList.add('open');
-      photoUploadBox.style.display = 'block';
-      videoUploadBox.style.display = 'none';
-      photosInput.click();
-    });
-
-    document.getElementById('toggleVideoUploadBtn').addEventListener('click', () => {
-      uploadPanel.classList.add('open');
-      videoUploadBox.style.display = 'block';
-      photoUploadBox.style.display = 'none';
-      videosInput.click();
-    });
-
-    document.getElementById('uploadForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-
-      const files = [...(photosInput.files || []), ...(videosInput.files || [])];
-      if (!files.length) {
-        uploadStatus.textContent = '⚠️ Vui lòng chọn ít nhất 1 ảnh hoặc video.';
-        return;
-      }
-
-      const date = dateInput.value;
-      const kid = document.getElementById('kidInput').value;
-      const note = document.getElementById('noteInput').value;
-      const password = document.getElementById('passwordInput').value;
-
-      submitUploadBtn.disabled = true;
-      let successCount = 0;
-
-      try {
-        for (let i = 0; i < files.length; i++) {
-          const file = files[i];
-          uploadStatus.textContent = `⏳ Đang tải (${i + 1}/${files.length}): ${file.name}...`;
-
-          const fd = new FormData();
-          fd.append('date', date);
-          fd.append('kid', kid);
-          fd.append('note', note);
-          fd.append('password', password);
-          fd.append('photos', file);
-
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 120000);
-
-          let res;
-          try {
-            res = await fetch('/api/upload', {
-              method: 'POST',
-              body: fd,
-              signal: controller.signal
-            });
-          } finally {
-            clearTimeout(timer);
-          }
-
-          const rawText = await res.text();
-          let data = {};
-          try { data = JSON.parse(rawText); } catch (_) {}
-
-          if (!res.ok) {
-            throw new Error(data.error || `Lỗi tải file ${file.name} (HTTP ${res.status})`);
-          }
-          successCount++;
-        }
-
-        uploadStatus.textContent = `✅ Đã tải lên thành công ${successCount} mục!`;
-        photosInput.value = '';
-        videosInput.value = '';
-
-        const [y, m] = date.split('-').map(Number);
-        state.year = y;
-        state.month = m - 1;
-        await loadPhotos();
-        openDayViewer(date);
-      } catch (err) {
-        const msg = err.name === 'AbortError'
-          ? 'Hết thời gian chờ (file quá nặng hoặc mạng chậm).'
-          : err.message;
-        uploadStatus.textContent = `❌ ${msg} (đã lên ${successCount}/${files.length})`;
-      } finally {
-        submitUploadBtn.disabled = false;
-      }
-    });
-
-    document.getElementById('filterTabs').addEventListener('click', (e) => {
-      const btn = e.target.closest('.tab-btn');
-      if (!btn) return;
-      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      state.filter = btn.dataset.filter;
-      renderCalendar();
-      if (state.selectedDate) openDayViewer(state.selectedDate);
-    });
-
-    document.getElementById('prevMonthBtn').addEventListener('click', () => {
-      state.month--;
-      if (state.month < 0) { state.month = 11; state.year--; }
-      renderCalendar();
-    });
-
-    document.getElementById('nextMonthBtn').addEventListener('click', () => {
-      state.month++;
-      if (state.month > 11) { state.month = 0; state.year++; }
-      renderCalendar();
-    });
-
-    document.getElementById('jumpLatestBtn').addEventListener('click', () => {
-      const keys = Object.keys(state.days).sort();
-      if (!keys.length) return;
-      const latest = keys[keys.length - 1];
-      const [y, m] = latest.split('-').map(Number);
-      state.year = y;
-      state.month = m - 1;
-      renderCalendar();
-      openDayViewer(latest);
-    });
-
-    document.getElementById('closeViewerBtn').addEventListener('click', () => {
-      document.getElementById('viewerCard').classList.remove('open');
-    });
-
-    document.getElementById('lightbox').addEventListener('click', () => {
-      document.getElementById('lightbox').classList.remove('open');
-    });
-
-    loadPhotos();
-  </script>
-</body>
-</html>
