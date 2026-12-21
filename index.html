@@ -473,17 +473,33 @@
 
     dateInput.value = new Date().toISOString().slice(0, 10);
 
+    function normalizeKid(rawKid) {
+      const k = String(rawKid || '').trim().toLowerCase();
+      if (k === 'bao' || k === 'bé bảo' || k === 'be bao' || k === 'be_bao' || k === 'boy') return 'bao';
+      if (k === 'boi' || k === 'bé bối' || k === 'be boi' || k === 'be_boi' || k === 'girl') return 'boi';
+      if (k === 'both' || k === 'cả 2 bé' || k === 'ca 2 be' || k === 'all') return 'both';
+      return 'both';
+    }
+
     function isVideoItem(item) {
       if (!item) return false;
       if (item.type === 'video' || item.resource_type === 'video') return true;
       return /\/video\/upload\//i.test(String(item.url || '')) || /\.(mp4|mov|m4v|webm|3gp)(\?|$)/i.test(String(item.url || ''));
     }
 
+    function matchesKidFilter(item, filter) {
+      const kid = normalizeKid(item?.kid);
+      if (filter === 'all') return true;
+      if (filter === 'video') return isVideoItem(item);
+      if (filter === 'bao') return kid === 'bao';
+      if (filter === 'boi') return kid === 'boi';
+      if (filter === 'both') return kid === 'both';
+      return true;
+    }
+
     function getFilteredItems(dateKey) {
       const list = state.days[dateKey] || [];
-      if (state.filter === 'all') return list;
-      if (state.filter === 'video') return list.filter(isVideoItem);
-      return list.filter((item) => item.kid === state.filter);
+      return list.filter((item) => matchesKidFilter(item, state.filter));
     }
 
     function pad2(n) {
@@ -561,7 +577,8 @@
 
           const meta = document.createElement('div');
           meta.className = 'media-meta';
-          const kidLabel = item.kid === 'bao' ? '👦 Bảo' : item.kid === 'boi' ? '👧 Bối' : 'Cả 2';
+          const kidNorm = normalizeKid(item.kid);
+          const kidLabel = kidNorm === 'bao' ? '👦 Bảo' : kidNorm === 'boi' ? '👧 Bối' : 'Cả 2';
           const typeLabel = isVideoItem(item) ? '🎬 Video' : '🖼️ Ảnh';
           meta.innerHTML = `<span>${typeLabel} · ${kidLabel}${item.note ? ` · ${item.note}` : ''}</span>`;
 
@@ -746,9 +763,3 @@
 
     document.getElementById('lightbox').addEventListener('click', () => {
       document.getElementById('lightbox').classList.remove('open');
-    });
-
-    loadPhotos();
-  </script>
-</body>
-</html>
