@@ -418,11 +418,11 @@
 
     <section class="card filter-bar">
       <div class="filter-tabs" id="filterTabs">
-        <button type="button" class="tab-btn active" data-filter="all">Tất cả</button>
-        <button type="button" class="tab-btn" data-filter="bao">👦 Bé Bảo</button>
-        <button type="button" class="tab-btn" data-filter="boi">👧 Bé Bối</button>
-        <button type="button" class="tab-btn" data-filter="both">Cả 2 bé</button>
-        <button type="button" class="tab-btn" data-filter="video">🎬 Video</button>
+        <button type="button" class="tab-btn active" data-filter="all" id="tabAll">Tất cả</button>
+        <button type="button" class="tab-btn" data-filter="bao" id="tabBao">👦 Bé Bảo</button>
+        <button type="button" class="tab-btn" data-filter="boi" id="tabBoi">👧 Bé Bối</button>
+        <button type="button" class="tab-btn" data-filter="both" id="tabBoth">Cả 2 bé</button>
+        <button type="button" class="tab-btn" data-filter="video" id="tabVideo">🎬 Video</button>
       </div>
       <div class="legend">
         <span><strong style="color:#ff2e82;">●</strong> Ngày có ảnh/video</span>
@@ -477,10 +477,10 @@
 
     function normalizeKid(rawKid) {
       const k = String(rawKid || '').trim().toLowerCase();
-      if (k === 'bao' || k === 'bé bảo' || k === 'be bao' || k === 'be_bao' || k === 'boy') return 'bao';
-      if (k === 'boi' || k === 'bé bối' || k === 'be boi' || k === 'be_boi' || k === 'girl') return 'boi';
-      if (k === 'both' || k === 'cả 2 bé' || k === 'ca 2 be' || k === 'all') return 'both';
-      return 'both';
+      if (['bao', 'bé bảo', 'be bao', 'be_bao', 'bảo', 'boy', 'anh'].includes(k)) return 'bao';
+      if (['boi', 'bé bối', 'be boi', 'be_boi', 'bối', 'girl', 'em'].includes(k)) return 'boi';
+      if (['both', 'cả 2 bé', 'ca 2 be', 'ca_2_be', '2be', '2 bé', 'all'].includes(k)) return 'both';
+      return 'unknown';
     }
 
     function isVideoItem(item) {
@@ -504,6 +504,21 @@
       return list.filter((item) => matchesKidFilter(item, state.filter));
     }
 
+    function updateTabCounts() {
+      const allItems = Object.values(state.days).flat();
+      const countAll = allItems.length;
+      const countBao = allItems.filter((i) => matchesKidFilter(i, 'bao')).length;
+      const countBoi = allItems.filter((i) => matchesKidFilter(i, 'boi')).length;
+      const countBoth = allItems.filter((i) => matchesKidFilter(i, 'both')).length;
+      const countVideo = allItems.filter((i) => matchesKidFilter(i, 'video')).length;
+
+      document.getElementById('tabAll').textContent = `Tất cả (${countAll})`;
+      document.getElementById('tabBao').textContent = `👦 Bé Bảo (${countBao})`;
+      document.getElementById('tabBoi').textContent = `👧 Bé Bối (${countBoi})`;
+      document.getElementById('tabBoth').textContent = `Cả 2 bé (${countBoth})`;
+      document.getElementById('tabVideo').textContent = `🎬 Video (${countVideo})`;
+    }
+
     function pad2(n) {
       return String(n).padStart(2, '0');
     }
@@ -512,6 +527,7 @@
       const grid = document.getElementById('calendarGrid');
       const monthTitle = document.getElementById('monthTitle');
       monthTitle.textContent = `Tháng ${state.month + 1} / ${state.year}`;
+      updateTabCounts();
 
       const weekdays = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
       grid.innerHTML = weekdays.map((d) => `<div class="weekday">${d}</div>`).join('');
@@ -547,12 +563,16 @@
       const viewerTitle = document.getElementById('viewerTitle');
       const mediaGrid = document.getElementById('mediaGrid');
       const items = getFilteredItems(dateKey);
+      const rawCount = (state.days[dateKey] || []).length;
 
       viewerTitle.textContent = `Khoảnh khắc ngày ${dateKey} (${items.length})`;
       mediaGrid.innerHTML = '';
 
       if (!items.length) {
-        mediaGrid.innerHTML = '<p style="color:#866b7b;">Chưa có ảnh/video nào phù hợp bộ lọc cho ngày này.</p>';
+        const tip = rawCount > 0 && state.filter !== 'all'
+          ? `Ngày này có ${rawCount} mục nhưng chưa có mục nào gắn đúng nhãn bộ lọc hiện tại.`
+          : 'Chưa có ảnh/video nào phù hợp bộ lọc cho ngày này.';
+        mediaGrid.innerHTML = `<p style="color:#866b7b;">${tip}</p>`;
       } else {
         items.forEach((item) => {
           const card = document.createElement('div');
@@ -752,31 +772,3 @@
 
     document.getElementById('nextMonthBtn').addEventListener('click', () => {
       state.month++;
-      if (state.month > 11) { state.month = 0; state.year++; }
-      renderCalendar();
-    });
-
-    document.getElementById('jumpLatestBtn').addEventListener('click', () => {
-      const keys = Object.keys(state.days).sort();
-      if (!keys.length) return;
-      const latest = keys[keys.length - 1];
-      const [y, m] = latest.split('-').map(Number);
-      state.year = y;
-      state.month = m - 1;
-      renderCalendar();
-      openDayViewer(latest);
-    });
-
-    document.getElementById('closeViewerBtn').addEventListener('click', () => {
-      document.getElementById('viewerCard').classList.remove('open');
-    });
-
-    document.getElementById('lightbox').addEventListener('click', () => {
-      document.getElementById('lightbox').classList.remove('open');
-    });
-
-    renderCalendar();
-    loadPhotos();
-  </script>
-</body>
-</html>
