@@ -471,22 +471,12 @@
     const uploadStatus = document.getElementById('uploadStatus');
     const submitUploadBtn = document.getElementById('submitUploadBtn');
 
-    function pad2(n) {
-      return String(n).padStart(2, '0');
-    }
-
-    function getTodayKey() {
-      const now = new Date();
-      return `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
-    }
-
-    dateInput.value = getTodayKey();
+    dateInput.value = new Date().toISOString().slice(0, 10);
 
     function normalizeKid(rawKid) {
       const k = String(rawKid || '').trim().toLowerCase();
-      if (['bao', 'bé bảo', 'be bao', 'be_bao', 'bảo'].includes(k)) return 'bao';
-      if (['boi', 'bé bối', 'be boi', 'be_boi', 'bối'].includes(k)) return 'boi';
-      if (['both', 'cả 2 bé', 'ca 2 be', 'ca_2_be'].includes(k)) return 'both';
+      if (k === 'bao' || k === 'bé bảo' || k === 'be bao' || k === 'bảo') return 'bao';
+      if (k === 'boi' || k === 'bé bối' || k === 'be boi' || k === 'bối') return 'boi';
       return 'both';
     }
 
@@ -496,15 +486,15 @@
       return /\/video\/upload\//i.test(String(item.url || '')) || /\.(mp4|mov|m4v|webm|3gp)(\?|$)/i.test(String(item.url || ''));
     }
 
-    function matchesKidFilter(item, filter) {
-      if (filter === 'all') return true;
-      if (filter === 'video') return isVideoItem(item);
-      return normalizeKid(item?.kid) === filter;
-    }
-
     function getFilteredItems(dateKey) {
       const list = Array.isArray(state.days[dateKey]) ? state.days[dateKey] : [];
-      return list.filter((item) => matchesKidFilter(item, state.filter));
+      if (state.filter === 'all') return list;
+      if (state.filter === 'video') return list.filter(isVideoItem);
+      return list.filter((item) => normalizeKid(item.kid) === state.filter);
+    }
+
+    function pad2(n) {
+      return String(n).padStart(2, '0');
     }
 
     function renderCalendar() {
@@ -744,4 +734,31 @@
 
     document.getElementById('nextMonthBtn').addEventListener('click', () => {
       state.month++;
-      if (state.month > 11) { state.month = 0
+      if (state.month > 11) { state.month = 0; state.year++; }
+      renderCalendar();
+    });
+
+    document.getElementById('jumpLatestBtn').addEventListener('click', () => {
+      const keys = Object.keys(state.days).sort();
+      if (!keys.length) return;
+      const latest = keys[keys.length - 1];
+      const [y, m] = latest.split('-').map(Number);
+      state.year = y;
+      state.month = m - 1;
+      renderCalendar();
+      openDayViewer(latest);
+    });
+
+    document.getElementById('closeViewerBtn').addEventListener('click', () => {
+      document.getElementById('viewerCard').classList.remove('open');
+    });
+
+    document.getElementById('lightbox').addEventListener('click', () => {
+      document.getElementById('lightbox').classList.remove('open');
+    });
+
+    renderCalendar();
+    loadPhotos();
+  </script>
+</body>
+</html>
