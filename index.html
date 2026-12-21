@@ -484,10 +484,10 @@
 
     function normalizeKid(rawKid) {
       const k = String(rawKid || '').trim().toLowerCase();
-      if (k === 'bao' || k === 'bé bảo' || k === 'be bao' || k === 'bảo') return 'bao';
-      if (k === 'boi' || k === 'bé bối' || k === 'be boi' || k === 'bối') return 'boi';
-      if (k === 'both' || k === 'cả 2 bé' || k === 'ca 2 be') return 'both';
-      return '';
+      if (['bao', 'bé bảo', 'be bao', 'be_bao', 'bảo'].includes(k)) return 'bao';
+      if (['boi', 'bé bối', 'be boi', 'be_boi', 'bối'].includes(k)) return 'boi';
+      if (['both', 'cả 2 bé', 'ca 2 be', 'ca_2_be'].includes(k)) return 'both';
+      return 'both';
     }
 
     function isVideoItem(item) {
@@ -496,22 +496,15 @@
       return /\/video\/upload\//i.test(String(item.url || '')) || /\.(mp4|mov|m4v|webm|3gp)(\?|$)/i.test(String(item.url || ''));
     }
 
-    function matchesKidFilter(item, filter, dateKey) {
+    function matchesKidFilter(item, filter) {
       if (filter === 'all') return true;
       if (filter === 'video') return isVideoItem(item);
-
-      const kid = normalizeKid(item?.kid);
-      if (filter === 'both') return kid === 'both';
-
-      const isUpToToday = !dateKey || dateKey <= getTodayKey();
-      if (kid === filter) return true;
-      if (isUpToToday && kid === '') return true;
-      return false;
+      return normalizeKid(item?.kid) === filter;
     }
 
     function getFilteredItems(dateKey) {
       const list = Array.isArray(state.days[dateKey]) ? state.days[dateKey] : [];
-      return list.filter((item) => matchesKidFilter(item, state.filter, dateKey));
+      return list.filter((item) => matchesKidFilter(item, state.filter));
     }
 
     function renderCalendar() {
@@ -751,31 +744,4 @@
 
     document.getElementById('nextMonthBtn').addEventListener('click', () => {
       state.month++;
-      if (state.month > 11) { state.month = 0; state.year++; }
-      renderCalendar();
-    });
-
-    document.getElementById('jumpLatestBtn').addEventListener('click', () => {
-      const keys = Object.keys(state.days).sort();
-      if (!keys.length) return;
-      const latest = keys[keys.length - 1];
-      const [y, m] = latest.split('-').map(Number);
-      state.year = y;
-      state.month = m - 1;
-      renderCalendar();
-      openDayViewer(latest);
-    });
-
-    document.getElementById('closeViewerBtn').addEventListener('click', () => {
-      document.getElementById('viewerCard').classList.remove('open');
-    });
-
-    document.getElementById('lightbox').addEventListener('click', () => {
-      document.getElementById('lightbox').classList.remove('open');
-    });
-
-    renderCalendar();
-    loadPhotos();
-  </script>
-</body>
-</html>
+      if (state.month > 11) { state.month = 0
